@@ -2,6 +2,7 @@ import * as itowns from 'itowns';
 import GuiTools from 'itowns-gui-tools';
 import * as itownsDebug from 'itowns-debug';
 import * as THREE from 'three';
+import { addFloodSimulation } from './flood/floodUI.js';
 
 // Get our `<div id="viewerId">` element. When creating a `View`, a canvas will
 // be appended to this element.
@@ -152,5 +153,10 @@ menuGlobe.gui.add(wfsBuildingLayer, 'maxDistance', 200, 8000, 100)
 
 view.addLayer(wfsBuildingLayer)
     .then(layer => itownsDebug.GeometryDebug.createGeometryDebugUI(menuGlobe.gui, view, layer));
+
+// Flood simulation on Part-Dieu: storage cells (LISFLOOD-FP, Bates et al.
+// 2010) on the IGN DEM, infiltration from CoSIA land cover, de-sealing brush.
+// Exposed in the console (window.flood) to inspect the simulation state.
+addFloodSimulation(view, menuGlobe.gui).then((flood) => { window.flood = flood; });
 
 itownsDebug.createTileDebugUI(menuGlobe.gui, view);

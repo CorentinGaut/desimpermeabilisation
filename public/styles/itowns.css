@@ -25,3 +25,95 @@ html, body {
     -ms-user-select: none;
     user-select: none;
 }
+
+#flood-panel {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    z-index: 1;
+    width: 320px;
+    max-height: calc(100% - 20px);
+    overflow-y: auto;
+    background: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    font: 12px sans-serif;
+}
+
+#flood-panel h4 {
+    margin: 8px 0 4px 0;
+    font-size: 13px;
+}
+
+#flood-panel h4:first-child {
+    margin-top: 0;
+}
+
+#flood-status {
+    margin-bottom: 4px;
+    color: #333;
+}
+
+#flood-stats {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 6px;
+}
+
+#flood-stats th {
+    text-align: left;
+    font-weight: normal;
+    color: #555;
+}
+
+#flood-stats td {
+    text-align: right;
+    white-space: nowrap;
+}
+
+#flood-chart {
+    display: block;
+    width: 100%;
+}
+
+.flood-chart-legend {
+    color: #555;
+    font-size: 11px;
+}
+
+.flood-chart-legend span {
+    display: inline-block;
+    width: 16px;
+    height: 0;
+    margin: 0 4px 3px 0;
+    border-top: 2px solid #1f5fbf;
+}
+
+.flood-chart-legend .fc-reference {
+    margin-left: 10px;
+    border-top: 2px dashed #999;
+}
+
+.flood-hint {
+    margin: 6px 0 0 0;
+    color: #777;
+    font-size: 11px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin: 3px 0;
+}
+
+.legend-swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 6px;
+    border: 1px solid #999;
+}
+
+.bp-ok { color: #2e9b57; }
+.bp-ko { color: #c94a4a; }
